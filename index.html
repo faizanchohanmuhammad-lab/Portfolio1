@@ -743,15 +743,15 @@
     /* ============ SKILLS ============ */
     .skills-wrapper {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
     }
 
     .skill-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.3rem 1.4rem;
+      border-radius: 16px;
+      padding: 1.6rem 1.7rem;
       transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
       position: relative;
       overflow: hidden;
@@ -771,7 +771,7 @@
 
     .skill-card:hover {
       border-color: var(--accent-border);
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       box-shadow: var(--shadow-md);
     }
 
@@ -781,19 +781,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1.1rem;
       position: relative;
       z-index: 1;
     }
 
     .skill-icon {
       font-family: 'Fira Code', monospace;
-      font-size: 0.68rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
-      width: 30px; height: 30px;
-      border-radius: 8px;
+      width: 38px; height: 38px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -801,23 +801,26 @@
 
     .skill-level {
       font-family: 'Fira Code', monospace;
-      font-size: 0.62rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 500;
+      background: var(--bg2);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
     }
 
     .skill-name {
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 0.7rem;
+      font-size: 1.1rem;
+      margin-bottom: 0.9rem;
       position: relative;
       z-index: 1;
     }
 
     .skill-bar {
-      height: 4px;
+      height: 6px;
       background: var(--bg2);
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
       position: relative;
       z-index: 1;
@@ -827,7 +830,7 @@
       display: block;
       height: 100%;
       background: var(--hero-grad);
-      border-radius: 4px;
+      border-radius: 6px;
       width: 0%;
       transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
     }
@@ -838,7 +841,7 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.3rem;
+      gap: 1.5rem;
     }
 
     @media (max-width: 820px) {
@@ -848,38 +851,15 @@
     .project {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 1.8rem;
-      position: relative;
+      border-radius: 20px;
       overflow: hidden;
+      position: relative;
       transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
       display: flex;
       flex-direction: column;
-      min-height: 260px;
       text-decoration: none;
       color: inherit;
       box-shadow: var(--shadow-sm);
-    }
-
-    .project::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 3px;
-      background: var(--hero-grad);
-      opacity: 0;
-      transition: opacity 0.35s;
-    }
-
-    .project::after {
-      content: '';
-      position: absolute;
-      top: -100%; left: -100%;
-      width: 300%; height: 300%;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 40%);
-      opacity: 0;
-      transition: opacity 0.4s;
-      pointer-events: none;
     }
 
     .project:hover {
@@ -888,58 +868,57 @@
       box-shadow: var(--shadow-xl);
     }
 
-    .project:hover::before { opacity: 1; }
-    .project:hover::after { opacity: 1; }
-
-    .project-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1.4rem;
+    /* Project image */
+    .project-img {
       position: relative;
-      z-index: 1;
+      height: 200px;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+      display: block;
+    }
+
+    .project:hover .project-img img {
+      transform: scale(1.08);
+    }
+
+    .project-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+      pointer-events: none;
     }
 
     .project-idx {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
       font-family: 'Fira Code', monospace;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent);
-      padding: 0.25rem 0.65rem;
+      padding: 0.3rem 0.7rem;
       border: 1px solid var(--accent-border);
       border-radius: 6px;
-      background: var(--accent-soft);
+      background: rgba(7,11,16,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 2;
     }
 
-    .project-arrow-btn {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--bg2);
+    .project-body {
+      padding: 1.6rem 1.8rem 1.8rem;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
-      flex-shrink: 0;
-    }
-
-    .project:hover .project-arrow-btn {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      transform: rotate(45deg) scale(1.08);
-      box-shadow: 0 0 20px var(--glow);
-    }
-
-    :root[data-theme="dark"] .project:hover .project-arrow-btn { color: #04120b; }
-
-    .project-arrow-btn svg {
-      width: 16px; height: 16px;
-      stroke: currentColor; fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 1;
     }
 
     .project h3 {
@@ -948,8 +927,6 @@
       letter-spacing: -0.02em;
       margin-bottom: 0.5rem;
       line-height: 1.25;
-      position: relative;
-      z-index: 1;
     }
 
     .project-desc {
@@ -958,8 +935,6 @@
       line-height: 1.65;
       flex: 1;
       margin-bottom: 1.3rem;
-      position: relative;
-      z-index: 1;
     }
 
     .project-foot {
@@ -968,8 +943,6 @@
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
     }
 
     .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
@@ -981,7 +954,7 @@
       color: var(--accent2);
       background: rgba(56,189,248,0.1);
       border: 1px solid rgba(56,189,248,0.2);
-      padding: 0.2rem 0.6rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 5px;
     }
 
@@ -1008,26 +981,47 @@
       box-shadow: 0 0 8px var(--accent);
     }
 
+    /* View demo button */
+    .project-demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 4px 14px -4px var(--glow);
+      margin-top: 1rem;
+      width: fit-content;
+    }
+
+    :root[data-theme="dark"] .project-demo-btn { color: #04120b; }
+
+    .project-demo-btn:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px var(--accent2);
+    }
+
+    .project-demo-btn svg {
+      width: 15px; height: 15px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .project.academic { cursor: default; }
-
-    .project.academic:hover {
-      transform: none;
-      box-shadow: var(--shadow-sm);
-      border-color: var(--line);
-    }
-
-    .project.academic:hover::before,
-    .project.academic:hover::after { opacity: 0; }
-
-    .project.academic .project-arrow-btn { opacity: 0.35; }
-
-    .project.academic:hover .project-arrow-btn {
-      background: var(--bg2);
-      border-color: var(--line);
-      color: var(--muted);
-      transform: none;
-      box-shadow: none;
-    }
+    .project.academic:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--line); }
+    .project.academic .project-demo-btn { display: none; }
+    .project.academic .project-img img { filter: grayscale(1); }
 
     /* ============ GITHUB CTA ============ */
     .github-cta {
@@ -1610,157 +1604,185 @@
       <div class="projects-grid">
         <!-- 01 HS-Mega-Mart -->
         <a href="https://faizanchohanmuhammad-lab.github.io/HS-Mega-Mart/" target="_blank" rel="noopener" class="project reveal d1">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://faizanchohanmuhammad-lab.github.io/HS-Mega-Mart/img/logo.png" alt="HS-Mega-Mart preview" onerror="this.src='https://images.unsplash.com/photo-1607082349566-187342175e2f?w=800&q=80'">
             <span class="project-idx">01</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>HS-Mega-Mart</h3>
-          <p class="project-desc">A full e-commerce website for a mega mart — product listings, cart functionality, and a fully responsive shopping experience across devices.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JS</span>
+          <div class="project-body">
+            <h3>HS-Mega-Mart</h3>
+            <p class="project-desc">A full e-commerce website for a mega mart — product listings, cart functionality, and a fully responsive shopping experience across devices.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JS</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://faizanchohanmuhammad-lab.github.io/HS-Mega-Mart/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 02 Study Monitoring -->
         <a href="https://faizanchohanmuhammad-lab.github.io/Study_Monitering_System/" target="_blank" rel="noopener" class="project reveal d1">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Study Monitoring preview" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80'">
             <span class="project-idx">02</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>Study Monitoring System</h3>
-          <p class="project-desc">A camera-based study monitoring tool that tracks focus and session time using computer vision and real-time browser APIs.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">Vision API</span>
+          <div class="project-body">
+            <h3>Study Monitoring System</h3>
+            <p class="project-desc">A camera-based study monitoring tool that tracks focus and session time using computer vision and real-time browser APIs.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">Vision API</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://faizanchohanmuhammad-lab.github.io/Study_Monitering_System/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 03 FQuick -->
         <a href="https://faizanchohanmuhammad-lab.github.io/F.QuickSite/" target="_blank" rel="noopener" class="project reveal d2">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80" alt="FQuick Website Builder preview" onerror="this.src='https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80'">
             <span class="project-idx">03</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>FQuick Website Builder</h3>
-          <p class="project-desc">A quick website builder that lets you generate and customize simple web pages through an intuitive, no-code interface.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JS</span>
+          <div class="project-body">
+            <h3>FQuick Website Builder</h3>
+            <p class="project-desc">A quick website builder that lets you generate and customize simple web pages through an intuitive, no-code interface.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JS</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://faizanchohanmuhammad-lab.github.io/F.QuickSite/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 04 College TimeTable -->
         <a href="https://tamoor-tech.github.io/College-TimeTable-Management-System/" target="_blank" rel="noopener" class="project reveal d2">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80" alt="College TimeTable preview" onerror="this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80'">
             <span class="project-idx">04</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>College TimeTable Management</h3>
-          <p class="project-desc">A scheduling system for colleges to organize classes, teachers, and timetables efficiently — built for real institutional use.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">Web App</span>
-              <span class="project-tag">Database</span>
+          <div class="project-body">
+            <h3>College TimeTable Management</h3>
+            <p class="project-desc">A scheduling system for colleges to organize classes, teachers, and timetables efficiently — built for real institutional use.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">Web App</span>
+                <span class="project-tag">Database</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://tamoor-tech.github.io/College-TimeTable-Management-System/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 05 Online Store -->
         <a href="https://faizanchohanmuhammad-lab.github.io/Online-Store/" target="_blank" rel="noopener" class="project reveal d3">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Online Store preview" onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80'">
             <span class="project-idx">05</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>Online Store</h3>
-          <p class="project-desc">A modern online store with a clean product grid, smooth cart flow, and checkout-ready design — built for real shopping.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JS</span>
+          <div class="project-body">
+            <h3>Online Store</h3>
+            <p class="project-desc">A modern online store with a clean product grid, smooth cart flow, and checkout-ready design — built for real shopping.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JS</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://faizanchohanmuhammad-lab.github.io/Online-Store/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 06 College Website -->
         <a href="https://faizanchohanmuhammad-lab.github.io/College-Website1/" target="_blank" rel="noopener" class="project reveal d3">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80" alt="College Website preview" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80'">
             <span class="project-idx">06</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>College Website</h3>
-          <p class="project-desc">A modern college website with admissions info, departments, faculty profiles, and a clean responsive layout for students and visitors.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">JS</span>
+          <div class="project-body">
+            <h3>College Website</h3>
+            <p class="project-desc">A modern college website with admissions info, departments, faculty profiles, and a clean responsive layout for students and visitors.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JS</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://faizanchohanmuhammad-lab.github.io/College-Website1/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 07 Restaurant Management System -->
         <a href="https://faizanchohanmuhammad-lab.github.io/-Restaurant-Managment-System/" target="_blank" rel="noopener" class="project reveal d4">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurant Management preview" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80'">
             <span class="project-idx">07</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </span>
           </div>
-          <h3>Restaurant Management System</h3>
-          <p class="project-desc">A full restaurant management system for handling orders, menu items, tables, and billing — built for smooth daily operations.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">Web App</span>
-              <span class="project-tag">Database</span>
+          <div class="project-body">
+            <h3>Restaurant Management System</h3>
+            <p class="project-desc">A full restaurant management system for handling orders, menu items, tables, and billing — built for smooth daily operations.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">Web App</span>
+                <span class="project-tag">Database</span>
+              </div>
+              <span class="project-live"><span class="pulse"></span>Live</span>
             </div>
-            <span class="project-live"><span class="pulse"></span>Live</span>
+            <a href="https://faizanchohanmuhammad-lab.github.io/-Restaurant-Managment-System/" target="_blank" rel="noopener" class="project-demo-btn">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View Demo
+            </a>
           </div>
         </a>
 
         <!-- 08 College Management (academic) -->
         <div class="project academic reveal d4">
-          <div class="project-head">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80" alt="College Management preview">
             <span class="project-idx">08</span>
-            <span class="project-arrow-btn">
-              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg>
-            </span>
           </div>
-          <h3>College Management System</h3>
-          <p class="project-desc">A complete system to manage college records and operations — built as part of my academic coursework at GCT Bhakkar.</p>
-          <div class="project-foot">
-            <div class="project-tags">
-              <span class="project-tag">Academic</span>
-              <span class="project-tag">DBMS</span>
+          <div class="project-body">
+            <h3>College Management System</h3>
+            <p class="project-desc">A complete system to manage college records and operations — built as part of my academic coursework at GCT Bhakkar.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">Academic</span>
+                <span class="project-tag">DBMS</span>
+              </div>
+              <span class="project-live" style="color:var(--muted)">Coursework</span>
             </div>
-            <span class="project-live" style="color:var(--muted)">Coursework</span>
           </div>
         </div>
       </div>
