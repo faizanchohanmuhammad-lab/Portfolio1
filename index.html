@@ -871,23 +871,29 @@
     /* Project image */
     .project-img {
       position: relative;
-      height: 220px;
+      height: 200px;
       overflow: hidden;
       background: var(--bg2);
-      border-bottom: 1px solid var(--line);
     }
 
     .project-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
       transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
       display: block;
     }
 
     .project:hover .project-img img {
-      transform: scale(1.06);
+      transform: scale(1.08);
+    }
+
+    .project-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+      pointer-events: none;
     }
 
     .project-idx {
@@ -1015,7 +1021,7 @@
     .project.academic { cursor: default; }
     .project.academic:hover { transform: none; box-shadow: var(--shadow-sm); border-color: var(--line); }
     .project.academic .project-demo-btn { display: none; }
-    .project.academic .project-img img { filter: grayscale(0.8); opacity: 0.6; }
+    .project.academic .project-img img { filter: grayscale(1); }
 
     /* ============ GITHUB CTA ============ */
     .github-cta {
@@ -1420,7 +1426,7 @@
             <div class="profile-role">Developer · IT Specialist · Bhakkar, PK</div>
             <div class="profile-stats">
               <div class="profile-stat">
-                <div class="num">7+</div>
+                <div class="num">8+</div>
                 <div class="lbl">Live Projects</div>
               </div>
               <div class="profile-stat">
@@ -1596,12 +1602,10 @@
       </div>
 
       <div class="projects-grid">
-        
         <!-- 01 HS-Mega-Mart -->
         <a href="https://faizanchohanmuhammad-lab.github.io/HS-Mega-Mart/" target="_blank" rel="noopener" class="project reveal d1">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye HS-Mega-Mart ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-9Xq4bJ5t7z8yW1cV2dE3fG?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dhs-mega-mart.png&sig=abcd1234" onerror="this.src='https://faizanchohanmuhammad-lab.github.io/HS-Mega-Mart/img/logo.png'" alt="HS-Mega-Mart interface">
+            <img src="https://faizanchohanmuhammad-lab.github.io/HS-Mega-Mart/img/logo.png" alt="HS-Mega-Mart preview" onerror="this.src='https://images.unsplash.com/photo-1607082349566-187342175e2f?w=800&q=80'">
             <span class="project-idx">01</span>
           </div>
           <div class="project-body">
@@ -1625,8 +1629,7 @@
         <!-- 02 Study Monitoring -->
         <a href="https://faizanchohanmuhammad-lab.github.io/Study_Monitering_System/" target="_blank" rel="noopener" class="project reveal d1">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye Study Verification Portal ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-8Yp3aK6s5r7qX0bW9dC2fF?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dstudy-monitor.png&sig=wxyz5678" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80'" alt="Study Monitoring interface">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Study Monitoring preview" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80'">
             <span class="project-idx">02</span>
           </div>
           <div class="project-body">
@@ -1649,8 +1652,7 @@
         <!-- 03 FQuick -->
         <a href="https://faizanchohanmuhammad-lab.github.io/F.QuickSite/" target="_blank" rel="noopener" class="project reveal d2">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye SmartBuild Website Builder ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-7Fq2bL8t4w9yZ1cV3dE5gH?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dfquick-builder.png&sig=qrst9012" onerror="this.src='https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80'" alt="FQuick Website Builder interface">
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80" alt="FQuick Website Builder preview" onerror="this.src='https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80'">
             <span class="project-idx">03</span>
           </div>
           <div class="project-body">
@@ -1674,8 +1676,7 @@
         <!-- 04 College TimeTable -->
         <a href="https://tamoor-tech.github.io/College-TimeTable-Management-System/" target="_blank" rel="noopener" class="project reveal d2">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye Timetable Pro Dashboard ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-6Xp1aJ9s3r8qY2bW4dC6fF?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dtimetable-pro.png&sig=lmno3456" onerror="this.src='https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80'" alt="College Timetable interface">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80" alt="College TimeTable preview" onerror="this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80'">
             <span class="project-idx">04</span>
           </div>
           <div class="project-body">
@@ -1698,8 +1699,7 @@
         <!-- 05 Online Store -->
         <a href="https://faizanchohanmuhammad-lab.github.io/Online-Store/" target="_blank" rel="noopener" class="project reveal d3">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye ShopEasy ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-5Wo0aH8r2q7pX1bV3cD5fG?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Donline-store.png&sig=abcd7890" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80'" alt="Online Store interface">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Online Store preview" onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80'">
             <span class="project-idx">05</span>
           </div>
           <div class="project-body">
@@ -1723,8 +1723,7 @@
         <!-- 06 College Website -->
         <a href="https://faizanchohanmuhammad-lab.github.io/College-Website1/" target="_blank" rel="noopener" class="project reveal d3">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye GCT Bhakkar ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-4Vn9aG7q1p6oW0bU2cB4fE?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Dcollege-website.png&sig=efgh1234" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80'" alt="College Website interface">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80" alt="College Website preview" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80'">
             <span class="project-idx">06</span>
           </div>
           <div class="project-body">
@@ -1748,8 +1747,7 @@
         <!-- 07 Restaurant Management System -->
         <a href="https://faizanchohanmuhammad-lab.github.io/-Restaurant-Managment-System/" target="_blank" rel="noopener" class="project reveal d4">
           <div class="project-img">
-            <!-- Yahan aapke diye gaye DineFlow ke screenshot ka direct link hai -->
-            <img src="https://files.oaiusercontent.com/file-3Um8aF6p0o5nV9bT1cA3dD?se=2025-01-01T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D604800%2C%20immutable%2C%20private&rscd=attachment%3B%20filename%3Drestaurant-system.png&sig=ijkl5678" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'" alt="Restaurant Management interface">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Restaurant Management preview" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80'">
             <span class="project-idx">07</span>
           </div>
           <div class="project-body">
@@ -1769,6 +1767,24 @@
           </div>
         </a>
 
+        <!-- 08 College Management (academic) -->
+        <div class="project academic reveal d4">
+          <div class="project-img">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80" alt="College Management preview">
+            <span class="project-idx">08</span>
+          </div>
+          <div class="project-body">
+            <h3>College Management System</h3>
+            <p class="project-desc">A complete system to manage college records and operations — built as part of my academic coursework at GCT Bhakkar.</p>
+            <div class="project-foot">
+              <div class="project-tags">
+                <span class="project-tag">Academic</span>
+                <span class="project-tag">DBMS</span>
+              </div>
+              <span class="project-live" style="color:var(--muted)">Coursework</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- GitHub CTA -->
